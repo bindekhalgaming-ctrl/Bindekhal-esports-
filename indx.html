@@ -3,84 +3,42 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>BINDEKHAL ESPORTS</title>
 <style>
-body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background: #101522;
-  color: white;
-  text-align: center;
-}
-header {
-  background: #18243a;
-  padding: 25px 10px;
-}
-h1 { color: #35d7ff; }
-section { padding: 20px; }
-.card {
-  background: #202d45;
-  margin: 15px auto;
-  padding: 20px;
-  border-radius: 14px;
-  max-width: 400px;
-}
-button {
-  background: #35d7ff;
-  color: #101522;
-  padding: 12px 20px;
-  border: 0;
-  border-radius: 8px;
-  font-weight: bold;
-}
-input, select {
-  padding: 12px;
-  margin: 7px;
-  width: 85%;
-  max-width: 300px;
-  border-radius: 7px;
-  border: 0;
-}
+body{margin:0;background:#07110d;color:white;font-family:Arial;text-align:center}
+header{padding:25px;background:#10251a;color:#39e58c;font-size:25px;font-weight:bold}
+.box{background:#14251c;margin:18px;padding:20px;border-radius:15px}
+button{background:#39e58c;color:#07110d;padding:13px;border:0;border-radius:9px;font-weight:bold;margin:8px}
+input{padding:12px;margin:8px;border-radius:8px;border:0;width:80%}
+h2{color:#39e58c}
 </style>
 </head>
 <body>
-<header>
-<h1>BINDEKHAL ESPORTS</h1>
-<p>Find Your Team • Play Together • Win Together</p>
-</header>
-
-<section>
-<div class="card">
+<header>BINDEKHAL ESPORTS</header>
+<div class="box">
 <h2>Find My Team</h2>
-<p>Find players and build your esports squad.</p>
-<input id="player" placeholder="Enter your player name">
-<input id="uid" placeholder="Enter Free Fire UID">
-<select id="role">
-<option value="">Select your role</option>
-<option>Rusher</option>
-<option>Sniper</option>
-<option>Support</option>
-<option>IGL</option>
-</select>
-<button onclick="joinTeam()">Join Request</button>
-<p id="message"></p>
+<p>Find your perfect Free Fire squad!</p>
+<input id="player" placeholder="Enter your gaming name">
+<button onclick="join()">Join Team</button>
+<p id="msg"></p>
 </div>
-</section>
-
+<div class="box">
+<h2>Create Team</h2>
+<input id="team" placeholder="Enter Team Name">
+<button onclick="create()">Create Team</button>
+<p id="result"></p>
+</div>
 <script>
-function joinTeam() {
- const name = document.getElementById('player').value.trim();
- const uid = document.getElementById('uid').value.trim();
- const role = document.getElementById('role').value;
- if (!name || !uid || !role) {
-  document.getElementById('message').innerText =
-  'Please fill all details!';
-  return;
- }
- document.getElementById('message').innerText =
- 'Request details ready! Backend connection is still needed.';
+function join(){
+let n=document.getElementById('player').value;
+document.getElementById('msg').innerText=n?'Welcome '+n+'! Request noted.':'Enter your name';
+}
+function create(){
+let n=document.getElementById('team').value;
+document.getElementById('result').innerText=n?'Team '+n+' created!':'Enter team name';
 }
 </script>
 </body>
 </html>
+
