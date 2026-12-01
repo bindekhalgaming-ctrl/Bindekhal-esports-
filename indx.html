@@ -1,68 +1,85 @@
 
 <!DOCTYPE html>
-<html lang="hi">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Bindekhal Esports</title>
+<title>BINDEKHAL ESPORTS</title>
 <style>
-body{margin:0;background:#0b1020;color:white;font-family:Arial;text-align:center}
-header{padding:25px;background:#17223c;color:#ffb52e;font-size:25px;font-weight:bold}
-main{padding:20px}
-.card{background:#1b2945;padding:20px;margin:20px auto;border-radius:15px;max-width:400px}
-button{background:#ffb52e;border:0;padding:13px 20px;border-radius:8px;font-weight:bold}
-input,select{display:block;width:95%;padding:12px;margin:12px auto;border-radius:7px;border:0}
-h1{color:#ffb52e}
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #101522;
+  color: white;
+  text-align: center;
+}
+header {
+  background: #18243a;
+  padding: 25px 10px;
+}
+h1 { color: #35d7ff; }
+section { padding: 20px; }
+.card {
+  background: #202d45;
+  margin: 15px auto;
+  padding: 20px;
+  border-radius: 14px;
+  max-width: 400px;
+}
+button {
+  background: #35d7ff;
+  color: #101522;
+  padding: 12px 20px;
+  border: 0;
+  border-radius: 8px;
+  font-weight: bold;
+}
+input, select {
+  padding: 12px;
+  margin: 7px;
+  width: 85%;
+  max-width: 300px;
+  border-radius: 7px;
+  border: 0;
+}
 </style>
 </head>
 <body>
-<header>🔥 BINDEKHAL ESPORTS</header>
-<main>
-<h1>Welcome Players!</h1>
-<p>Play Together. Rise Together.</p>
+<header>
+<h1>BINDEKHAL ESPORTS</h1>
+<p>Find Your Team • Play Together • Win Together</p>
+</header>
 
+<section>
 <div class="card">
-<h2>🏆 Solo Tournament</h2>
-<p>Entry: Free | Demo Tournament</p>
-<button onclick="join('Solo')">Join Now</button>
-</div>
-
-<div class="card">
-<h2>🎮 Duo Tournament</h2>
-<p>Entry: Free | Demo Tournament</p>
-<button onclick="join('Duo')">Join Now</button>
-</div>
-
-<div class="card">
-<h2>👑 Squad Tournament</h2>
-<p>Entry: Free | Demo Tournament</p>
-<button onclick="join('Squad')">Join Now</button>
-</div>
-
-<div class="card" id="register">
-<h2>Player Registration</h2>
-<form onsubmit="submitForm(event)">
-<input id="name" placeholder="Player Name" required>
-<input id="gameid" placeholder="Free Fire ID" required>
-<select id="mode">
-<option>Solo</option>
-<option>Duo</option>
-<option>Squad</option>
+<h2>Find My Team</h2>
+<p>Find players and build your esports squad.</p>
+<input id="player" placeholder="Enter your player name">
+<input id="uid" placeholder="Enter Free Fire UID">
+<select id="role">
+<option value="">Select your role</option>
+<option>Rusher</option>
+<option>Sniper</option>
+<option>Support</option>
+<option>IGL</option>
 </select>
-<button type="submit">Register</button>
+<button onclick="joinTeam()">Join Request</button>
 <p id="message"></p>
-</form>
 </div>
-</main>
+</section>
+
 <script>
-function join(mode){
-document.getElementById('mode').value=mode;
-document.getElementById('register').scrollIntoView({behavior:'smooth'});
-}
-function submitForm(e){
-e.preventDefault();
-document.getElementById('message').textContent=
-"Registration demo successful! "+document.getElementById('name').value;
+function joinTeam() {
+ const name = document.getElementById('player').value.trim();
+ const uid = document.getElementById('uid').value.trim();
+ const role = document.getElementById('role').value;
+ if (!name || !uid || !role) {
+  document.getElementById('message').innerText =
+  'Please fill all details!';
+  return;
+ }
+ document.getElementById('message').innerText =
+ 'Request details ready! Backend connection is still needed.';
 }
 </script>
 </body>
